@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://c6npq8g8evy3"]
+
+[ext_resource type="Texture2D" uid="uid://dntgqiljklqcx" path="res://Screenshot 2026-11-03 185751.png" id="1_m4cjc"]
+
+[node name="MahjongSoul" type="Sprite3D" unique_id=1256382871]
+transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 0, 0, 0)
+texture = ExtResource("1_m4cjc")

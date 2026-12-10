@@ -1,0 +1,133 @@
+[gd_scene format=3 uid="uid://cqka5l04gsjd"]
+
+[ext_resource type="Script" uid="uid://c2uwml0qfcgb0" path="res://DragHandler.cs" id="1_q6r6c"]
+[ext_resource type="Script" uid="uid://cxqyhttkf10v5" path="res://DragButton.cs" id="2_q6r6c"]
+[ext_resource type="PackedScene" uid="uid://1knqw03oppuk" path="res://hover_unit.tscn" id="3_q6r6c"]
+[ext_resource type="PackedScene" uid="uid://c6npq8g8evy3" path="res://mahjong_soul.tscn" id="4_q6r6c"]
+[ext_resource type="Script" uid="uid://cq7gbey5w5fbk" path="res://dragging_ui.gd" id="5_q6r6c"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ge0w7"]
+size = Vector3(7.5, 0.1, 10)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_q6r6c"]
+size = Vector3(7.5, 0.1, 10)
+
+[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_ge0w7"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_ge0w7"]
+size = Vector2(15, 10)
+
+[node name="World" type="Node3D" unique_id=1018099225]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1373848111]
+transform = Transform3D(1, 0, 0, 0, 0.050653424, 0.9987163, 0, -0.9987163, 0.050653424, 0, 1.2486532, 0)
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=520325086]
+transform = Transform3D(1, 0, 0, 0, 0.68323195, 0.7302015, 0, -0.7302015, 0.68323195, 1.2630272, 30.098728, 28.825636)
+fov = 15.0
+size = 11.638
+
+[node name="DragHandler" type="Node" parent="." unique_id=564408919 node_paths=PackedStringArray("camera", "_drag_ui", "_hand_ui") groups=["DragHandler"]]
+script = ExtResource("1_q6r6c")
+camera = NodePath("../Camera3D")
+_drag_ui = NodePath("../CanvasLayer/Control/Dragging")
+_hand_ui = NodePath("../CanvasLayer/Control/Hand")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2065397135]
+
+[node name="Control" type="Control" parent="CanvasLayer" unique_id=1417484168]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Hand" type="HBoxContainer" parent="CanvasLayer/Control" unique_id=1406147817]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -163.5
+offset_top = -131.0
+offset_right = 163.5
+grow_horizontal = 2
+grow_vertical = 0
+alignment = 1
+
+[node name="Button" type="Button" parent="CanvasLayer/Control/Hand" unique_id=1050160327]
+layout_mode = 2
+text = "Drag and drop
+to place godot"
+script = ExtResource("2_q6r6c")
+prefab = ExtResource("3_q6r6c")
+
+[node name="Button2" type="Button" parent="CanvasLayer/Control/Hand" unique_id=67137065]
+layout_mode = 2
+text = "Drag and drop
+to place 
+mahjong soul"
+script = ExtResource("2_q6r6c")
+prefab = ExtResource("4_q6r6c")
+
+[node name="Dragging" type="Control" parent="CanvasLayer/Control" unique_id=2094702875]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("5_q6r6c")
+
+[node name="Trash" type="Panel" parent="CanvasLayer/Control/Dragging" unique_id=231503239]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -104.0
+offset_top = -99.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 1
+
+[node name="Label" type="Label" parent="CanvasLayer/Control/Dragging/Trash" unique_id=720422116]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+text = "trash"
+
+[node name="BluePlace" type="Area3D" parent="." unique_id=520643921]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.757, 0, 0)
+collision_layer = 2
+collision_mask = 8
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="BluePlace" unique_id=2036249197]
+shape = SubResource("BoxShape3D_ge0w7")
+debug_color = Color(0, 0.6, 0.7019608, 0.5882353)
+
+[node name="RedPlace" type="Area3D" parent="." unique_id=1064529862]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.75, 0, 0)
+collision_layer = 4
+collision_mask = 8
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RedPlace" unique_id=236071634]
+shape = SubResource("BoxShape3D_q6r6c")
+debug_color = Color(1, 0.6, 0.69803923, 0.5882353)
+
+[node name="Ground" type="StaticBody3D" parent="." unique_id=397045607]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground" unique_id=951212632]
+shape = SubResource("WorldBoundaryShape3D_ge0w7")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Ground" unique_id=914412911]
+mesh = SubResource("PlaneMesh_ge0w7")
+
+[connection signal="mouse_entered" from="CanvasLayer/Control/Dragging/Trash" to="CanvasLayer/Control/Dragging" method="_on_trash_mouse_entered"]
+[connection signal="mouse_exited" from="CanvasLayer/Control/Dragging/Trash" to="CanvasLayer/Control/Dragging" method="_on_trash_mouse_exited"]

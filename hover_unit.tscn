@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://1knqw03oppuk"]
+
+[ext_resource type="Script" uid="uid://ta8poomr6par" path="res://HoverUnit.cs" id="1_k020d"]
+[ext_resource type="PackedScene" uid="uid://bn75m43r1twp2" path="res://board_unit.tscn" id="2_1rs57"]
+[ext_resource type="Texture2D" uid="uid://yqktx6ixchi5" path="res://icon.svg" id="2_o6xe1"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_l6cfm"]
+radius = 0.6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1rs57"]
+albedo_texture = ExtResource("2_o6xe1")
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_d21ai"]
+
+[node name="HoverUnit" type="Node3D" unique_id=1612881603 node_paths=PackedStringArray("collider", "mesh")]
+script = ExtResource("1_k020d")
+collider = NodePath("CannotPlaceChecker")
+boardUnit = ExtResource("2_1rs57")
+mesh = NodePath("CannotPlaceChecker/MeshInstance3D")
+
+[node name="CannotPlaceChecker" type="Area3D" parent="." unique_id=1693938113]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+collision_layer = 8
+collision_mask = 4
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CannotPlaceChecker" unique_id=291445984]
+shape = SubResource("CylinderShape3D_l6cfm")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="CannotPlaceChecker" unique_id=1204339259]
+material_overlay = SubResource("StandardMaterial3D_1rs57")
+mesh = SubResource("CapsuleMesh_d21ai")
