@@ -1,9 +1,9 @@
 using Godot;
 using System;
-using HeroBobbleLeague.Hover;
+using HeroBobbleLeague.Drag;
 using System.Collections.Generic;
 
-public partial class HoverUnit : Node3D, IHover
+public partial class HoverUnit : Node3D, IDraggable
 {
     [Export] private Area3D collider;
     [Export] private PackedScene boardUnit;

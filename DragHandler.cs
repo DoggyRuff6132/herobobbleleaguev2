@@ -1,43 +1,55 @@
 using Godot;
 using System;
 using KyleGodotMath.CameraUtils;
-using HeroBobbleLeague.Hover;
+using HeroBobbleLeague.Drag;
 
-public partial class DragHandler : Node
+public partial class DragHandler : Button
 {
-    [Export] private Camera3D camera;
-    private IHover _hover;
-    private Node3D _hoverSprite => _hover as Node3D;
-    [Export] private Control _drag_ui;
-    [Export] private Control _hand_ui;
-    private bool _nudge_mode = false;
-    const float NUDGE_SENSITIVITY = 0.25f;
+    private Camera3D camera => (Camera3D)GetTree().GetFirstNodeInGroup("Camera");
+    private IDraggable _drag;
+    private Node3D _dragObject => _drag as Node3D; //we have 2 drag references so we can treat one as a movable object
+    [Export] private Control _show_when_dragging;
+    [Export] private Control _hide_when_dragging;
+    [Export] private StringName hotkey;
+    [Export] PackedScene prefab;
 
-    private bool _hovering;
+    private static bool _nudge_mode = false;
+    private const float NUDGE_SENSITIVITY = 0.25f;
+#nullable enable
+    private static DragHandler? _activeDragHandler = null;
+#nullable disable
+
+    public override void _Ready()
+    {
+        ButtonUp += _onButtonUp;
+        MouseExited += _onMouseExited;
+    }
+
+    private void _onButtonUp()
+    {
+        _tryPlaceUnit();
+    }
+    private void _onMouseExited()
+    {
+        if (_activeDragHandler == this) return; //prevents it from summoning whenever you exit the button
+        if (ButtonPressed && Input.IsMouseButtonPressed(MouseButton.Left))
+        {
+            _beginDragging();
+        }
+    }
+    
     public override void _UnhandledInput(InputEvent @event)
     {
+        if (_activeDragHandler != this) return;
+        
         if (@event.IsActionPressed("cancel"))
         {
-            _clearHover();
+            _clearDragVars();
         }
         
-        for (int i = 0; i < 10; i++)
+        if (@event.IsActionPressed(hotkey))
         {
-            if (_hand_ui.GetChildCount() <= i)
-            {
-                break;
-            }
-            if (@event.IsActionPressed("select unit " + (i+1)))
-            {
-                if (_hand_ui.GetChild(i) is DragButton button)
-                {
-                    button.Select();
-                } else
-                {
-                    GD.Print("There's a non-DragButton in your hand for some reason, error!");
-                }
-                break;
-            }
+            _beginDragging();
         }
 
         if (@event is InputEventMouseButton mb_event) //Handle all mouse inputs
@@ -46,10 +58,7 @@ public partial class DragHandler : Node
             {
                 if (!mb_event.Pressed) //just released
                 {
-                    if (_hovering)
-                    {
-                        TryPlaceUnit();
-                    }
+                    _tryPlaceUnit();
                 }
 
             }
@@ -59,7 +68,7 @@ public partial class DragHandler : Node
     Vector3? _nudge_prev;
     public override void _Process(double delta)
     {
-        if (_hover == null) return;
+        if (_drag == null) return;
 
         if (_nudge_mode)
         {
@@ -69,7 +78,7 @@ public partial class DragHandler : Node
                 {
                     if (nudge_new is Vector3 n_new){
                         Vector3 distance = n_new-n_prev;
-                        _hoverSprite.Position += distance * NUDGE_SENSITIVITY;
+                        _dragObject.Position += distance * NUDGE_SENSITIVITY;
                     }
                 }
                 
@@ -79,42 +88,40 @@ public partial class DragHandler : Node
                 _nudge_prev = null;
             }
         }
-        else if (_hovering)
+        else if (CameraUtils.GetMousePositionOnPlane(camera, 0) is Vector3 pos)
         {
-            if (CameraUtils.GetMousePositionOnPlane(camera, 0) is Vector3 pos)
-            {
-                _hoverSprite.Position = pos;
-            }
+                _dragObject.Position = pos;
         }
 
-        if (_hover.CanPlace())
+        if (_drag.CanPlace())
         {
-            _hover.SetValidLocationVisual();
+            _drag.SetValidLocationVisual();
         } 
         else
         {
-            _hover.SetInvalidLocationVisual();
+            _drag.SetInvalidLocationVisual();
         }
     }
 
 
-    public void Hover()
+    private void _beginDragging()
     {
-        if (_hoverSprite != null)
+        _drag = (IDraggable)prefab.Instantiate();
+        if (_dragObject != null)
         {
-            AddChild(_hoverSprite);
-            _hovering = true;
-		    _drag_ui.Show();
+            AddChild(_dragObject);
+            _activeDragHandler = this;
+		    _show_when_dragging.Show();
         }
     }
 
-    public void TryPlaceUnit()
+    private void _tryPlaceUnit()
     {
-        if (_hoverSprite == null) return;
-        if (!_hoverSprite.IsInsideTree()) return;
-        if ((bool)_drag_ui.Get("hovering_trash")) { _clearHover(); return; }
+        if (_dragObject == null) return;
+        if (!_dragObject.IsInsideTree()) return;
+        if ((bool)_show_when_dragging.Get("hovering_trash")) { _clearDragVars(); return; } //TODO fix this line
 
-        if (_hover.CanPlace())
+        if (_drag.CanPlace())
         {
             _placeUnit();
         } else
@@ -125,33 +132,20 @@ public partial class DragHandler : Node
 
     private void _placeUnit()
     {
-        _hover.Place(_hoverSprite.Position);
-        _clearHover();
+        _drag.Place(_dragObject.Position);
+        _clearDragVars();
     }
 
-
-    public void SetSpawn(PackedScene spawn)
+    private void _clearDragVars()
     {
-        _clearHover();
-        _hover = (IHover)spawn.Instantiate();
-    }
-
-    private void _clearHover()
-    {
-        if (_hover != null)
+        if (_drag != null)
         {
-            _hoverSprite.QueueFree();
-            _hover = null;
-            _hovering = false;
+            _dragObject.QueueFree();
+            _drag = null;
+            _activeDragHandler = null;
             _nudge_mode = false;
             _nudge_prev = null;
-            _drag_ui.Hide();
+            _show_when_dragging.Hide();
         }
-    }
-    
-    // This is the public version of _clearHover.
-    public void CancelHover()
-    {
-        _clearHover();
     }
 }

@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://cqka5l04gsjd"]
 
 [ext_resource type="Script" uid="uid://c2uwml0qfcgb0" path="res://DragHandler.cs" id="1_q6r6c"]
-[ext_resource type="Script" uid="uid://cxqyhttkf10v5" path="res://DragButton.cs" id="2_q6r6c"]
 [ext_resource type="PackedScene" uid="uid://1knqw03oppuk" path="res://hover_unit.tscn" id="3_q6r6c"]
 [ext_resource type="PackedScene" uid="uid://c6npq8g8evy3" path="res://mahjong_soul.tscn" id="4_q6r6c"]
 [ext_resource type="Script" uid="uid://cq7gbey5w5fbk" path="res://dragging_ui.gd" id="5_q6r6c"]
@@ -22,16 +21,10 @@ size = Vector2(15, 10)
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1373848111]
 transform = Transform3D(1, 0, 0, 0, 0.050653424, 0.9987163, 0, -0.9987163, 0.050653424, 0, 1.2486532, 0)
 
-[node name="Camera3D" type="Camera3D" parent="." unique_id=520325086]
+[node name="Camera3D" type="Camera3D" parent="." unique_id=520325086 groups=["Camera"]]
 transform = Transform3D(1, 0, 0, 0, 0.68323195, 0.7302015, 0, -0.7302015, 0.68323195, 1.2630272, 30.098728, 28.825636)
 fov = 15.0
 size = 11.638
-
-[node name="DragHandler" type="Node" parent="." unique_id=564408919 node_paths=PackedStringArray("camera", "_drag_ui", "_hand_ui") groups=["DragHandler"]]
-script = ExtResource("1_q6r6c")
-camera = NodePath("../Camera3D")
-_drag_ui = NodePath("../CanvasLayer/Control/Dragging")
-_hand_ui = NodePath("../CanvasLayer/Control/Hand")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2065397135]
 
@@ -58,19 +51,25 @@ grow_horizontal = 2
 grow_vertical = 0
 alignment = 1
 
-[node name="Button" type="Button" parent="CanvasLayer/Control/Hand" unique_id=1050160327]
+[node name="Button" type="Button" parent="CanvasLayer/Control/Hand" unique_id=1050160327 node_paths=PackedStringArray("_show_when_dragging", "_hide_when_dragging")]
 layout_mode = 2
 text = "Drag and drop
 to place godot"
-script = ExtResource("2_q6r6c")
+script = ExtResource("1_q6r6c")
+_show_when_dragging = NodePath("../../Dragging")
+_hide_when_dragging = NodePath("..")
+hotkey = &"select unit 1"
 prefab = ExtResource("3_q6r6c")
 
-[node name="Button2" type="Button" parent="CanvasLayer/Control/Hand" unique_id=67137065]
+[node name="Button2" type="Button" parent="CanvasLayer/Control/Hand" unique_id=67137065 node_paths=PackedStringArray("_show_when_dragging", "_hide_when_dragging")]
 layout_mode = 2
 text = "Drag and drop
 to place 
 mahjong soul"
-script = ExtResource("2_q6r6c")
+script = ExtResource("1_q6r6c")
+_show_when_dragging = NodePath("../../Dragging")
+_hide_when_dragging = NodePath("..")
+hotkey = &"select unit 2"
 prefab = ExtResource("4_q6r6c")
 
 [node name="Dragging" type="Control" parent="CanvasLayer/Control" unique_id=2094702875]

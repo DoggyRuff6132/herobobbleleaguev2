@@ -1,9 +1,9 @@
 using Godot;
 using System;
 
-namespace HeroBobbleLeague.Hover;
+namespace HeroBobbleLeague.Drag;
 
-public interface IHover
+public interface IDraggable
 {
     public bool CanPlace();
     public void Place(Vector3 pos);
