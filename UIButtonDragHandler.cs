@@ -15,6 +15,7 @@ public partial class UIButtonDragHandler : BaseDragHandler
     {
         _tryCompleteDrag();
     }
+
     private void _onMouseExited()
     {
         if (_activeDragHandler == this) return; //prevents it from summoning whenever you exit the button
@@ -24,10 +25,8 @@ public partial class UIButtonDragHandler : BaseDragHandler
         }
     }
     
-
     protected override void _completeDrag()
     {
         _drag.Place(_dragObject.Position);
-        _clearDragVars();
     }
 }

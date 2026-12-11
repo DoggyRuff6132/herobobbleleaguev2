@@ -2,8 +2,21 @@
 
 [ext_resource type="Script" uid="uid://gwoxtcxlsdpi" path="res://BoardUnit.cs" id="1_l8us0"]
 [ext_resource type="Texture2D" uid="uid://yqktx6ixchi5" path="res://icon.svg" id="1_v1qi2"]
+[ext_resource type="Script" uid="uid://lxjyml6l2gsr" path="res://UnitStats.cs" id="2_i3j3n"]
+[ext_resource type="Script" uid="uid://b8gi3dpnjhs3m" path="res://ArrowDragHandler.cs" id="3_qubps"]
+[ext_resource type="PackedScene" uid="uid://tpyf57xyxij2" path="res://empty_draggable.tscn" id="4_i3j3n"]
+[ext_resource type="Texture2D" uid="uid://brb04u83yrtyq" path="res://Arrow.png" id="4_mmig4"]
+
+[sub_resource type="Resource" id="Resource_mmig4"]
+script = ExtResource("2_i3j3n")
+Health = 10
+Damage = 10
+Cost = 1
+MaxForce = 10
+metadata/_custom_type_script = "uid://lxjyml6l2gsr"
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_l8us0"]
+height = 0.30273438
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sjlh8"]
 albedo_texture = ExtResource("1_v1qi2")
@@ -12,6 +25,7 @@ albedo_texture = ExtResource("1_v1qi2")
 
 [node name="BoardUnit" type="Node3D" unique_id=1677091978]
 script = ExtResource("1_l8us0")
+baseStats = SubResource("Resource_mmig4")
 
 [node name="PlacementBlocker" type="Area3D" parent="." unique_id=2009592852]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
@@ -19,8 +33,39 @@ collision_layer = 4
 collision_mask = 8
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="PlacementBlocker" unique_id=116803014]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.8486328, 0)
 shape = SubResource("CylinderShape3D_l8us0")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="PlacementBlocker" unique_id=874145033]
 material_overlay = SubResource("StandardMaterial3D_sjlh8")
 mesh = SubResource("CapsuleMesh_qubps")
+
+[node name="MoveDragHandler" type="Node3D" parent="." unique_id=1328948399 node_paths=PackedStringArray("arrow", "dragBox")]
+script = ExtResource("3_qubps")
+arrow = NodePath("MoveArrow")
+dragBox = NodePath("../PlacementBlocker")
+radius = 1.0
+dragPrefab = ExtResource("4_i3j3n")
+
+[node name="MoveArrow" type="Node3D" parent="MoveDragHandler" unique_id=1725784588]
+
+[node name="Sprite3D" type="Sprite3D" parent="MoveDragHandler/MoveArrow" unique_id=386362798]
+transform = Transform3D(-4.3711385e-08, -0.99999994, 4.371139e-08, 0, -4.3711385e-08, -1, 0.99999994, -4.3711385e-08, 1.9106855e-15, 0, 0.15, 1.5)
+modulate = Color(0, 0.57254905, 1, 1)
+texture = ExtResource("4_mmig4")
+
+[node name="AimDragHandler" type="Node3D" parent="." unique_id=973178451 node_paths=PackedStringArray("arrow", "dragBox")]
+script = ExtResource("3_qubps")
+arrow = NodePath("AimArrow")
+dragBox = NodePath("../PlacementBlocker")
+radius = 1.0
+dragMouseButton = 2
+dragPrefab = ExtResource("4_i3j3n")
+
+[node name="AimArrow" type="Node3D" parent="AimDragHandler" unique_id=280432008]
+transform = Transform3D(0.6908824, 0, -0.72296715, 0, 1, 0, 0.72296715, 0, 0.6908824, 0, 0, 0)
+
+[node name="Sprite3D" type="Sprite3D" parent="AimDragHandler/AimArrow" unique_id=1335944774]
+transform = Transform3D(-4.3711385e-08, -0.99999994, 4.371139e-08, 0, -4.3711385e-08, -1, 0.99999994, -4.3711385e-08, 1.9106855e-15, 0, 0.15, 1.5)
+modulate = Color(1, 0.41960785, 0, 1)
+texture = ExtResource("4_mmig4")

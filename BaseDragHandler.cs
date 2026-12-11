@@ -13,6 +13,7 @@ public abstract partial class BaseDragHandler : Node
     [Export] private Control _show_when_dragging;
     [Export] private Control _hide_when_dragging;
     [Export] private StringName hotkey;
+    [Export(PropertyHint.Flags, "None,Left,Right,Middle")] protected MouseButton dragMouseButton = MouseButton.Left;
     [Export] PackedScene dragPrefab;
 
     private static bool _nudge_mode = false;
@@ -37,7 +38,7 @@ public abstract partial class BaseDragHandler : Node
 
         if (@event is InputEventMouseButton mb_event) //Handle all mouse inputs
         {
-            if (mb_event.ButtonIndex == MouseButton.Left) // Left click
+            if (mb_event.ButtonIndex == dragMouseButton) // Left click
             {
                 if (!mb_event.Pressed) //just released
                 {
@@ -55,7 +56,7 @@ public abstract partial class BaseDragHandler : Node
 
         if (_nudge_mode)
         {
-            if (Input.IsMouseButtonPressed(MouseButton.Left)){
+            if (Input.IsMouseButtonPressed(dragMouseButton)){
                 Vector3? nudge_new = CameraUtils.GetMousePositionOnPlane(camera, 0);
                 if (_nudge_prev is Vector3 n_prev)
                 {
@@ -92,7 +93,7 @@ public abstract partial class BaseDragHandler : Node
         _drag = (IDraggable)dragPrefab.Instantiate();
         if (_dragObject != null)
         {
-            AddChild(_dragObject);
+            GetTree().Root.AddChild(_dragObject);
             _activeDragHandler = this;
 		    if (_show_when_dragging != null) _show_when_dragging.Show();
             if (_hide_when_dragging != null) _hide_when_dragging.Hide();
@@ -107,6 +108,7 @@ public abstract partial class BaseDragHandler : Node
         if (_drag.HasValidLocation())
         {
             _completeDrag();
+            _clearDragVars();
         } else
         {
             _nudge_mode = true;

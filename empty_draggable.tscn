@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://tpyf57xyxij2"]
+
+[ext_resource type="Script" uid="uid://b5vjgipkuojjb" path="res://EmptyDraggable.cs" id="1_pflmb"]
+[ext_resource type="Texture2D" uid="uid://yqktx6ixchi5" path="res://icon.svg" id="2_xxv4y"]
+
+[node name="EmptyDraggable" type="Node3D" unique_id=366529736]
+script = ExtResource("1_pflmb")
+
+[node name="DebugSprite" type="Sprite3D" parent="." unique_id=570191747]
+transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, 0, 0, 0)
+texture = ExtResource("2_xxv4y")

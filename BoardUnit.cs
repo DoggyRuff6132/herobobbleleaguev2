@@ -1,9 +1,10 @@
 using Godot;
 using System;
+using HeroBobbleLeague.UnitStats;
 
 public partial class BoardUnit : Node3D
 {
-    //[Export] public UnitStats baseStats {get; private set;};
+    [Export] public UnitStats baseStats {get; private set;}
     private int _currentHealth;
     private int _maxHealth;
 
@@ -12,9 +13,9 @@ public partial class BoardUnit : Node3D
     private Vector3? m_abilityTargetLocation = null;
     private bool m_isAbilityTapped = false;
 
-    public void SetMovement(float force, Vector3 direction)
+    public void SetMovement(float forceProportion, Vector3 direction)
     {
-        m_moveForce = force;
+        m_moveForce = baseStats.MaxForce * forceProportion;
         m_moveDirection = direction;
     }
     public void SetAbilityTargetLocation(Vector3 targetLocation)

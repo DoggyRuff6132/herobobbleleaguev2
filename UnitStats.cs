@@ -1,13 +1,13 @@
 using Godot;
 using System;
 
-namespace HeroBobbleLeague.UnitData;
+namespace HeroBobbleLeague.UnitStats;
 
 [GlobalClass]
-public partial class UnitData : Resource
+public partial class UnitStats : Resource
 {
-    public int Health;
-    public int Damage;
-    public int Cost;
-    public int MaxForce;
+    [Export] public int Health;
+    [Export] public int Damage;
+    [Export] public int Cost;
+    [Export] public int MaxForce;
 }
