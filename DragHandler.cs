@@ -40,17 +40,17 @@ public partial class DragHandler : Button
     
     public override void _UnhandledInput(InputEvent @event)
     {
+        if (@event.IsActionPressed(hotkey) && _activeDragHandler != this)
+        {
+            _beginDragging();
+        }
+        
         if (_activeDragHandler != this) return;
         
         if (@event.IsActionPressed("cancel"))
         {
             _clearDragVars();
-        }
-        
-        if (@event.IsActionPressed(hotkey))
-        {
-            _beginDragging();
-        }
+        }        
 
         if (@event is InputEventMouseButton mb_event) //Handle all mouse inputs
         {
@@ -111,7 +111,8 @@ public partial class DragHandler : Button
         {
             AddChild(_dragObject);
             _activeDragHandler = this;
-		    _show_when_dragging.Show();
+		    if (_show_when_dragging != null) _show_when_dragging.Show();
+            if (_hide_when_dragging != null) _hide_when_dragging.Hide();
         }
     }
 
@@ -145,7 +146,8 @@ public partial class DragHandler : Button
             _activeDragHandler = null;
             _nudge_mode = false;
             _nudge_prev = null;
-            _show_when_dragging.Hide();
+            if (_show_when_dragging != null) _show_when_dragging.Hide();
+            if (_hide_when_dragging != null) _hide_when_dragging.Show();
         }
     }
 }

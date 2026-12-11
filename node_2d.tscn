@@ -51,24 +51,22 @@ grow_horizontal = 2
 grow_vertical = 0
 alignment = 1
 
-[node name="Button" type="Button" parent="CanvasLayer/Control/Hand" unique_id=1050160327 node_paths=PackedStringArray("_show_when_dragging", "_hide_when_dragging")]
+[node name="Button" type="Button" parent="CanvasLayer/Control/Hand" unique_id=1050160327 node_paths=PackedStringArray("_show_when_dragging")]
 layout_mode = 2
 text = "Drag and drop
 to place godot"
 script = ExtResource("1_q6r6c")
 _show_when_dragging = NodePath("../../Dragging")
-_hide_when_dragging = NodePath("..")
 hotkey = &"select unit 1"
 prefab = ExtResource("3_q6r6c")
 
-[node name="Button2" type="Button" parent="CanvasLayer/Control/Hand" unique_id=67137065 node_paths=PackedStringArray("_show_when_dragging", "_hide_when_dragging")]
+[node name="Button2" type="Button" parent="CanvasLayer/Control/Hand" unique_id=67137065 node_paths=PackedStringArray("_show_when_dragging")]
 layout_mode = 2
 text = "Drag and drop
 to place 
 mahjong soul"
 script = ExtResource("1_q6r6c")
 _show_when_dragging = NodePath("../../Dragging")
-_hide_when_dragging = NodePath("..")
 hotkey = &"select unit 2"
 prefab = ExtResource("4_q6r6c")
 
