@@ -3,44 +3,27 @@ using System;
 using KyleGodotMath.CameraUtils;
 using HeroBobbleLeague.Drag;
 
-public partial class DragHandler : Button
+namespace HeroBobbleLeague.Drag;
+
+public abstract partial class BaseDragHandler : Node
 {
     private Camera3D camera => (Camera3D)GetTree().GetFirstNodeInGroup("Camera");
-    private IDraggable _drag;
-    private Node3D _dragObject => _drag as Node3D; //we have 2 drag references so we can treat one as a movable object
+    protected IDraggable _drag;
+    protected Node3D _dragObject => _drag as Node3D; //we have 2 drag references so we can treat one as a movable object
     [Export] private Control _show_when_dragging;
     [Export] private Control _hide_when_dragging;
     [Export] private StringName hotkey;
-    [Export] PackedScene prefab;
+    [Export] PackedScene dragPrefab;
 
     private static bool _nudge_mode = false;
     private const float NUDGE_SENSITIVITY = 0.25f;
 #nullable enable
-    private static DragHandler? _activeDragHandler = null;
+    protected static BaseDragHandler? _activeDragHandler = null;
 #nullable disable
 
-    public override void _Ready()
-    {
-        ButtonUp += _onButtonUp;
-        MouseExited += _onMouseExited;
-    }
-
-    private void _onButtonUp()
-    {
-        _tryPlaceUnit();
-    }
-    private void _onMouseExited()
-    {
-        if (_activeDragHandler == this) return; //prevents it from summoning whenever you exit the button
-        if (ButtonPressed && Input.IsMouseButtonPressed(MouseButton.Left))
-        {
-            _beginDragging();
-        }
-    }
-    
     public override void _UnhandledInput(InputEvent @event)
     {
-        if (@event.IsActionPressed(hotkey) && _activeDragHandler != this)
+        if (hotkey != null && @event.IsActionPressed(hotkey) && _activeDragHandler != this)
         {
             _beginDragging();
         }
@@ -58,7 +41,7 @@ public partial class DragHandler : Button
             {
                 if (!mb_event.Pressed) //just released
                 {
-                    _tryPlaceUnit();
+                    _tryCompleteDrag();
                 }
 
             }
@@ -93,7 +76,7 @@ public partial class DragHandler : Button
                 _dragObject.Position = pos;
         }
 
-        if (_drag.CanPlace())
+        if (_drag.HasValidLocation())
         {
             _drag.SetValidLocationVisual();
         } 
@@ -104,9 +87,9 @@ public partial class DragHandler : Button
     }
 
 
-    private void _beginDragging()
+    protected void _beginDragging()
     {
-        _drag = (IDraggable)prefab.Instantiate();
+        _drag = (IDraggable)dragPrefab.Instantiate();
         if (_dragObject != null)
         {
             AddChild(_dragObject);
@@ -116,28 +99,23 @@ public partial class DragHandler : Button
         }
     }
 
-    private void _tryPlaceUnit()
+    protected void _tryCompleteDrag()
     {
         if (_dragObject == null) return;
         if (!_dragObject.IsInsideTree()) return;
-        if ((bool)_show_when_dragging.Get("hovering_trash")) { _clearDragVars(); return; } //TODO fix this line
 
-        if (_drag.CanPlace())
+        if (_drag.HasValidLocation())
         {
-            _placeUnit();
+            _completeDrag();
         } else
         {
             _nudge_mode = true;
         }
     }
 
-    private void _placeUnit()
-    {
-        _drag.Place(_dragObject.Position);
-        _clearDragVars();
-    }
+    protected abstract void _completeDrag();
 
-    private void _clearDragVars()
+    protected void _clearDragVars()
     {
         if (_drag != null)
         {

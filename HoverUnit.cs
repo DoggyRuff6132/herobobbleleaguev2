@@ -19,7 +19,7 @@ public partial class HoverUnit : Node3D, IDraggable
         collider.AreaExited += (area) => _areas_entered.Remove(area);
     }
 
-    public bool CanPlace()
+    public bool HasValidLocation()
     {
         return _areas_entered.Count == 0;
     }
