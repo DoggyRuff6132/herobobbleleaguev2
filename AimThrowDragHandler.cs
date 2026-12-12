@@ -3,18 +3,23 @@ using System;
 
 namespace HeroBobbleLeague.Drag;
 
-public partial class ArrowDragHandler : BaseDragHandler
+public partial class AimThrowDragHandler : BaseDragHandler
 {
     private BoardUnit _unit => GetParent() as BoardUnit;
-    [Export] Node3D arrow;
+    [Export] Path3D path;
+    [Export] Node3D pathHolder;
     [Export] CollisionObject3D dragBox;
-    [Export] float radius;
     bool mouse_entered = false;
 
     public override void _Ready()
     {
         dragBox.Connect("mouse_entered", new Callable(this, nameof(_onMouseEntered)));
         dragBox.Connect("mouse_exited", new Callable(this, nameof(_onMouseExited)));
+        
+        Curve3D curve = new Curve3D();
+        curve.AddPoint(Vector3.Zero);
+        curve.AddPoint(Vector3.Up);
+        path.Curve = curve;
     }
 
     public override void _UnhandledInput(InputEvent @event)
@@ -49,24 +54,28 @@ public partial class ArrowDragHandler : BaseDragHandler
         base._Process(delta);
         if (_activeDragHandler == this)
         {
-            float fp = 0; Vector3 dir = Vector3.Zero;
-            _setArrowVisual(ref fp, ref dir);
+            Vector3 loc = Vector3.Zero;
+            _setVisual(ref loc);
         }
     }
 
 
     protected override void _completeDrag()
     {
-        float forceProportion = 0; Vector3 dir = Vector3.Zero;
-        _setArrowVisual(ref forceProportion, ref dir);
-        _unit.SetMovement(forceProportion, dir);
+        Vector3 loc = Vector3.Zero;
+        _setVisual(ref loc);
+        _unit.SetAbilityTargetLocation(loc);
     }
 
-    private void _setArrowVisual(ref float fp, ref Vector3 dir)
+    private void _setVisual(ref Vector3 loc)
     {
-        arrow.LookAt(_dragObject.GlobalPosition);
-        fp = Math.Min(arrow.GlobalPosition.DistanceTo(_dragObject.GlobalPosition), radius) / radius;
-        dir = arrow.GlobalPosition.DirectionTo(_dragObject.GlobalPosition);
-        arrow.Scale = new Vector3(fp, fp, fp);
+        path.Show();
+        loc = _dragObject.GlobalPosition;
+        float dist = path.GlobalPosition.DistanceTo(loc);
+        path.Curve.SetPointPosition(1, new Vector3(dist, 0, 0));
+        path.Curve.SetPointOut(0, new Vector3(0, dist, 0));
+        path.Curve.SetPointIn(1, new Vector3(0, dist, 0));
+        pathHolder.LookAt(loc);
+        pathHolder.Rotate(Vector3.Up, Mathf.Pi/2f);
     }
 }

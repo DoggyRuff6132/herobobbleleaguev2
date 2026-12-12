@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://cqka5l04gsjd"]
 
 [ext_resource type="Script" uid="uid://dfk8yrynut8w2" path="res://UIButtonDragHandler.cs" id="1_epypp"]
+[ext_resource type="PackedScene" uid="uid://6a2rvmqnh34h" path="res://hover_unit_drag.tscn" id="3_0hol4"]
 [ext_resource type="PackedScene" uid="uid://1knqw03oppuk" path="res://hover_unit.tscn" id="3_q6r6c"]
 [ext_resource type="Script" uid="uid://cq7gbey5w5fbk" path="res://dragging_ui.gd" id="5_q6r6c"]
 
@@ -58,12 +59,13 @@ script = ExtResource("1_epypp")
 hotkey = &"select unit 1"
 dragPrefab = ExtResource("3_q6r6c")
 
-[node name="Button2" type="Button" parent="CanvasLayer/Control/Hand" unique_id=67137065]
+[node name="Button2" type="Button" parent="CanvasLayer/Control/Hand" unique_id=429997625]
 layout_mode = 2
 text = "Drag and drop
-to place 
-mahjong soul"
+to place mahjong soul"
 script = ExtResource("1_epypp")
+hotkey = &"select unit 1"
+dragPrefab = ExtResource("3_0hol4")
 
 [node name="Dragging" type="Control" parent="CanvasLayer/Control" unique_id=2094702875]
 visible = false

@@ -7,6 +7,7 @@ namespace HeroBobbleLeague.Drag;
 
 public abstract partial class BaseDragHandler : Node
 {
+    [Export] public bool active = true;
     private Camera3D camera => (Camera3D)GetTree().GetFirstNodeInGroup("Camera");
     protected IDraggable _drag;
     protected Node3D _dragObject => _drag as Node3D; //we have 2 drag references so we can treat one as a movable object
@@ -24,6 +25,7 @@ public abstract partial class BaseDragHandler : Node
 
     public override void _UnhandledInput(InputEvent @event)
     {
+        if (!active) return;
         if (hotkey != null && @event.IsActionPressed(hotkey) && _activeDragHandler != this)
         {
             _beginDragging();
@@ -52,6 +54,7 @@ public abstract partial class BaseDragHandler : Node
     Vector3? _nudge_prev;
     public override void _Process(double delta)
     {
+        if (!active) return;
         if (_drag == null) return;
 
         if (_nudge_mode)
@@ -88,8 +91,9 @@ public abstract partial class BaseDragHandler : Node
     }
 
 
-    protected void _beginDragging()
+    protected virtual void _beginDragging()
     {
+        if (!active) return;
         _drag = (IDraggable)dragPrefab.Instantiate();
         if (_dragObject != null)
         {
@@ -102,6 +106,7 @@ public abstract partial class BaseDragHandler : Node
 
     protected void _tryCompleteDrag()
     {
+        if (!active) return;
         if (_dragObject == null) return;
         if (!_dragObject.IsInsideTree()) return;
 
@@ -119,6 +124,7 @@ public abstract partial class BaseDragHandler : Node
 
     protected void _clearDragVars()
     {
+        if (!active) return;
         if (_drag != null)
         {
             _dragObject.QueueFree();

@@ -25,7 +25,15 @@ public partial class BoardUnit : Node3D
     public void SetAbilityTap(bool val)
     {
         m_isAbilityTapped = val;
-        if (val)
+        if (m_isAbilityTapped)
+        {
+            m_abilityTargetLocation = null;
+        }
+    }
+    public void FlipAbilityTap()
+    {
+        m_isAbilityTapped = !m_isAbilityTapped;
+        if (m_isAbilityTapped)
         {
             m_abilityTargetLocation = null;
         }
