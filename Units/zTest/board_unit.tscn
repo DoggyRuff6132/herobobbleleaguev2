@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://tpyf57xyxij2" path="res://Drag/empty_draggable.tscn" id="5_rx1ps"]
 [ext_resource type="Texture2D" uid="uid://brb04u83yrtyq" path="res://Drag/Arrow.png" id="6_6tkp0"]
 [ext_resource type="Script" uid="uid://da3uwra38pyyl" path="res://Drag/DragHandlers/AimThrowDragHandler.cs" id="7_m7qns"]
+[ext_resource type="PackedScene" uid="uid://woo18jl60q6q" path="res://Drag/drag_radius.tscn" id="8_hy5nb"]
 
 [sub_resource type="Resource" id="Resource_mmig4"]
 script = ExtResource("2_6tkp0")
@@ -63,13 +64,15 @@ transform = Transform3D(-4.3711385e-08, 0.99999994, -4.371139e-08, 0, -4.3711385
 modulate = Color(0, 0.57254905, 1, 1)
 texture = ExtResource("6_6tkp0")
 
-[node name="ThrowDragHandler" type="Node3D" parent="." unique_id=1787421612 node_paths=PackedStringArray("path", "pathHolder", "dragBox")]
+[node name="ThrowDragHandler" type="Node3D" parent="." unique_id=1787421612 node_paths=PackedStringArray("path", "pathHolder", "dragBox", "radiusObject")]
 script = ExtResource("7_m7qns")
 path = NodePath("PathMesh3D/Path3D")
 pathHolder = NodePath("PathMesh3D")
 dragBox = NodePath("../PlacementBlocker")
+radius = 3.0
+radiusObject = NodePath("drag radius")
 dragMouseButton = 2
-dragPrefab = ExtResource("5_rx1ps")
+dragPrefab = ExtResource("8_hy5nb")
 
 [node name="PathMesh3D" type="PathMesh3D" parent="ThrowDragHandler" unique_id=1338615679 node_paths=PackedStringArray("path_3d")]
 path_3d = NodePath("Path3D")
@@ -86,4 +89,7 @@ surface_0/tilt = true
 surface_0/triangle_count = 0
 
 [node name="Path3D" type="Path3D" parent="ThrowDragHandler/PathMesh3D" unique_id=1729035538]
+visible = false
+
+[node name="drag radius" parent="ThrowDragHandler" unique_id=226764460 instance=ExtResource("8_hy5nb")]
 visible = false

@@ -8,15 +8,9 @@ namespace HeroBobbleLeague.Drag;
 /// </summary>
 public partial class EmptyDraggable : Node3D, IDraggable
 {
-    public bool HasValidLocation()
-    {
-        return true;
-    }
+    public bool HasValidLocation() { return true; }
 
-    public void Place(Vector3 pos)
-    {
-        return;
-    }
+    public void Place(Vector3 pos) {}
 
     public void SetInvalidLocationVisual() {}
 

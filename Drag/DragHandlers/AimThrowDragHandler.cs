@@ -10,6 +10,8 @@ public partial class AimThrowDragHandler : BaseDragHandler
     [Export] Node3D pathHolder;
     [Export] CollisionObject3D dragBox;
     bool mouse_entered = false;
+    [Export] private float radius = 1;
+    [Export] public DragRadius radiusObject;
 
     public override void _Ready()
     {
@@ -62,12 +64,23 @@ public partial class AimThrowDragHandler : BaseDragHandler
         }
     }
 
+    protected override void _beginDragging()
+    {
+        base._beginDragging();
+        radiusObject.Hide();
+        _dragObject.Call("SetRadius", [radius]);
+    }
+
 
     protected override void _completeDrag()
     {
         Vector3 loc = Vector3.Zero;
         _setVisual(ref loc);
         _unit.SetAbilityTargetLocation(loc);
+        radiusObject.SetRadius(radius);
+        radiusObject.Show();
+        radiusObject.GlobalPosition = loc;
+        _drag.Place(loc);
     }
 
     private void _setVisual(ref Vector3 loc)
