@@ -90,7 +90,6 @@ public abstract partial class BaseDragHandler : Node
         }
     }
 
-
     protected virtual void _beginDragging()
     {
         if (!active) return;

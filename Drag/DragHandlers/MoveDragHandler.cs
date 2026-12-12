@@ -8,7 +8,7 @@ public partial class MoveDragHandler : BaseDragHandler
     private BoardUnit _unit => GetParent() as BoardUnit;
     [Export] Node3D arrow;
     [Export] CollisionObject3D dragBox;
-    [Export] float radius = 1f;
+    [Export] float radius = 1.5f;
     bool mouse_entered = false;
 
     public override void _Ready()

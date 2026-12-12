@@ -31,9 +31,12 @@ public partial class AimThrowDragHandler : BaseDragHandler
         {
             if (mb_event.ButtonIndex == dragMouseButton) // Left click
             {
-                if (mb_event.Pressed) //just released
+                if (mb_event.Pressed) //just pressed
                 {
                     _beginDragging();
+                } else
+                {
+                    _unit.FlipAbilityTap();
                 }
             }
         }
