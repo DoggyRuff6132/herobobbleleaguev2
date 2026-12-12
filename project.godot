@@ -13,7 +13,7 @@ config_version=5
 config/name="herobobbleleaguev2"
 run/main_scene="uid://cqka5l04gsjd"
 config/features=PackedStringArray("4.7", "C#", "GL Compatibility")
-config/icon="res://icon.svg"
+config/icon="res://Units/zTest/icon.svg"
 
 [display]
 

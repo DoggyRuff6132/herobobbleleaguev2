@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://cqka5l04gsjd"]
 
-[ext_resource type="Script" uid="uid://dfk8yrynut8w2" path="res://UIButtonDragHandler.cs" id="1_epypp"]
-[ext_resource type="PackedScene" uid="uid://6a2rvmqnh34h" path="res://hover_unit_drag.tscn" id="3_0hol4"]
-[ext_resource type="PackedScene" uid="uid://1knqw03oppuk" path="res://hover_unit.tscn" id="3_q6r6c"]
-[ext_resource type="Script" uid="uid://cq7gbey5w5fbk" path="res://dragging_ui.gd" id="5_q6r6c"]
+[ext_resource type="Script" uid="uid://dfk8yrynut8w2" path="res://Drag/DragHandlers/UIButtonDragHandler.cs" id="1_epypp"]
+[ext_resource type="PackedScene" uid="uid://6a2rvmqnh34h" path="res://Units/zTest/hover_unit_drag.tscn" id="3_0hol4"]
+[ext_resource type="PackedScene" uid="uid://1knqw03oppuk" path="res://Units/zTest/hover_unit.tscn" id="3_q6r6c"]
+[ext_resource type="Script" uid="uid://cq7gbey5w5fbk" path="res://Drag/dragging_ui.gd" id="5_q6r6c"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_ge0w7"]
 size = Vector3(7.5, 0.1, 10)

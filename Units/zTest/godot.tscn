@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bhrj0ypbnymml"]
 
-[ext_resource type="Texture2D" uid="uid://yqktx6ixchi5" path="res://icon.svg" id="1_f7cmv"]
+[ext_resource type="Texture2D" uid="uid://yqktx6ixchi5" path="res://Units/zTest/icon.svg" id="1_f7cmv"]
 
 [node name="godot" type="Sprite3D" unique_id=1167888015]
 texture = ExtResource("1_f7cmv")

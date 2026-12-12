@@ -2,8 +2,8 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://brb04u83yrtyq"
-path.s3tc="res://.godot/imported/Arrow.png-aa28165b179193f568f080dc108db1d2.s3tc.ctex"
+uid="uid://dntgqiljklqcx"
+path.s3tc="res://.godot/imported/Screenshot 2026-11-03 185751.png-058b12f343c81cb5a51f592a261ee788.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://Arrow.png"
-dest_files=["res://.godot/imported/Arrow.png-aa28165b179193f568f080dc108db1d2.s3tc.ctex"]
+source_file="res://Units/zTest/Screenshot 2026-11-03 185751.png"
+dest_files=["res://.godot/imported/Screenshot 2026-11-03 185751.png-058b12f343c81cb5a51f592a261ee788.s3tc.ctex"]
 
 [params]
 

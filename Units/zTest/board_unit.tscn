@@ -1,15 +1,15 @@
 [gd_scene format=3 uid="uid://bn75m43r1twp2"]
 
-[ext_resource type="Script" uid="uid://gwoxtcxlsdpi" path="res://BoardUnit.cs" id="1_l8us0"]
-[ext_resource type="Texture2D" uid="uid://yqktx6ixchi5" path="res://icon.svg" id="1_v1qi2"]
-[ext_resource type="Script" uid="uid://lxjyml6l2gsr" path="res://UnitStats.cs" id="2_i3j3n"]
-[ext_resource type="Script" uid="uid://05kc0ow3xxd2" path="res://MoveDragHandler.cs" id="4_168xj"]
-[ext_resource type="PackedScene" uid="uid://tpyf57xyxij2" path="res://empty_draggable.tscn" id="4_i3j3n"]
-[ext_resource type="Texture2D" uid="uid://brb04u83yrtyq" path="res://Arrow.png" id="4_mmig4"]
-[ext_resource type="Script" uid="uid://da3uwra38pyyl" path="res://AimThrowDragHandler.cs" id="7_kqxsr"]
+[ext_resource type="Script" uid="uid://gwoxtcxlsdpi" path="res://Units/zScripts/BoardUnit.cs" id="1_6tkp0"]
+[ext_resource type="Script" uid="uid://lxjyml6l2gsr" path="res://Units/zScripts/UnitStats.cs" id="2_6tkp0"]
+[ext_resource type="Texture2D" uid="uid://yqktx6ixchi5" path="res://Units/zTest/icon.svg" id="3_6tkp0"]
+[ext_resource type="Script" uid="uid://05kc0ow3xxd2" path="res://Drag/DragHandlers/MoveDragHandler.cs" id="4_cmfpj"]
+[ext_resource type="PackedScene" uid="uid://tpyf57xyxij2" path="res://Drag/empty_draggable.tscn" id="5_rx1ps"]
+[ext_resource type="Texture2D" uid="uid://brb04u83yrtyq" path="res://Drag/Arrow.png" id="6_6tkp0"]
+[ext_resource type="Script" uid="uid://da3uwra38pyyl" path="res://Drag/DragHandlers/AimThrowDragHandler.cs" id="7_m7qns"]
 
 [sub_resource type="Resource" id="Resource_mmig4"]
-script = ExtResource("2_i3j3n")
+script = ExtResource("2_6tkp0")
 Health = 10
 Damage = 10
 Cost = 1
@@ -20,7 +20,7 @@ metadata/_custom_type_script = "uid://lxjyml6l2gsr"
 height = 0.30273438
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sjlh8"]
-albedo_texture = ExtResource("1_v1qi2")
+albedo_texture = ExtResource("3_6tkp0")
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_qubps"]
 
@@ -33,7 +33,7 @@ material = SubResource("StandardMaterial3D_l6cfm")
 size = Vector3(0.3, 0.1, 0.4)
 
 [node name="BoardUnit" type="Node3D" unique_id=1677091978]
-script = ExtResource("1_l8us0")
+script = ExtResource("1_6tkp0")
 baseStats = SubResource("Resource_mmig4")
 
 [node name="PlacementBlocker" type="Area3D" parent="." unique_id=2009592852]
@@ -50,10 +50,10 @@ material_overlay = SubResource("StandardMaterial3D_sjlh8")
 mesh = SubResource("CapsuleMesh_qubps")
 
 [node name="MoveDragHandler" type="Node3D" parent="." unique_id=1328948399 node_paths=PackedStringArray("arrow", "dragBox")]
-script = ExtResource("4_168xj")
+script = ExtResource("4_cmfpj")
 arrow = NodePath("MoveArrow")
 dragBox = NodePath("../PlacementBlocker")
-dragPrefab = ExtResource("4_i3j3n")
+dragPrefab = ExtResource("5_rx1ps")
 
 [node name="MoveArrow" type="Node3D" parent="MoveDragHandler" unique_id=1725784588]
 visible = false
@@ -61,15 +61,15 @@ visible = false
 [node name="Sprite3D" type="Sprite3D" parent="MoveDragHandler/MoveArrow" unique_id=386362798]
 transform = Transform3D(-4.3711385e-08, 0.99999994, -4.371139e-08, 0, -4.3711385e-08, -1, -0.99999994, -4.3711385e-08, 1.9106855e-15, 0, 0.15, -1.5)
 modulate = Color(0, 0.57254905, 1, 1)
-texture = ExtResource("4_mmig4")
+texture = ExtResource("6_6tkp0")
 
 [node name="ThrowDragHandler" type="Node3D" parent="." unique_id=1787421612 node_paths=PackedStringArray("path", "pathHolder", "dragBox")]
-script = ExtResource("7_kqxsr")
+script = ExtResource("7_m7qns")
 path = NodePath("PathMesh3D/Path3D")
 pathHolder = NodePath("PathMesh3D")
 dragBox = NodePath("../PlacementBlocker")
 dragMouseButton = 2
-dragPrefab = ExtResource("4_i3j3n")
+dragPrefab = ExtResource("5_rx1ps")
 
 [node name="PathMesh3D" type="PathMesh3D" parent="ThrowDragHandler" unique_id=1338615679 node_paths=PackedStringArray("path_3d")]
 path_3d = NodePath("Path3D")
