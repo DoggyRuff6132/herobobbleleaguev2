@@ -20,6 +20,8 @@ public partial class AimDragHandler : BaseDragHandler
     public override void _UnhandledInput(InputEvent @event)
     {
         base._UnhandledInput(@event);
+        if (!active) return;
+        if (_activeDragHandler != null) return;
 
         if (!mouse_entered) return;
         if (@event is InputEventMouseButton mb_event) //Handle all mouse inputs

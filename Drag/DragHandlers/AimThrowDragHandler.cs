@@ -28,6 +28,8 @@ public partial class AimThrowDragHandler : BaseDragHandler
     public override void _UnhandledInput(InputEvent @event)
     {
         base._UnhandledInput(@event);
+        if (!active) return;
+        if (_activeDragHandler != null) return;
         if (@event.IsActionPressed("cancel"))
         {
             _resetVisual();
