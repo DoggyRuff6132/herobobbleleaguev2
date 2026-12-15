@@ -9,7 +9,8 @@ public partial class AimThrowDragHandler : BaseDragHandler
     [Export] Path3D path;
     [Export] Node3D pathHolder;
     [Export] CollisionObject3D dragBox;
-    bool mouse_entered = false;
+    bool _mouse_entered = false;
+    bool _pressed = false;
     [Export] private float radius = 1;
     [Export] public DragRadius radiusObject;
 
@@ -27,18 +28,26 @@ public partial class AimThrowDragHandler : BaseDragHandler
     public override void _UnhandledInput(InputEvent @event)
     {
         base._UnhandledInput(@event);
-
-        if (!mouse_entered) return;
+        if (@event.IsActionPressed("cancel"))
+        {
+            _resetVisual();
+        }  
+        if (!_mouse_entered) return;
         if (@event is InputEventMouseButton mb_event) //Handle all mouse inputs
         {
             if (mb_event.ButtonIndex == dragMouseButton) // Left click
             {
                 if (mb_event.Pressed) //just pressed
                 {
-                    _beginDragging();
-                } else
+                    _pressed = true;
+                } else if (!mb_event.Pressed) //just released
                 {
-                    _unit.FlipAbilityTap();
+                    if (_mouse_entered && _pressed)
+                    {
+                        _unit.FlipAbilityTap();
+                        _resetVisual();
+                    }
+                    _pressed = false;
                 }
             }
         }
@@ -46,12 +55,19 @@ public partial class AimThrowDragHandler : BaseDragHandler
 
     private void _onMouseEntered()
     {
-        mouse_entered = true;
+        _mouse_entered = true;
+        _pressed = false;
     }
     
     private void _onMouseExited()
     {
-        mouse_entered = false;
+        _mouse_entered = false;
+        if (_pressed)
+        {
+            _beginDragging();
+            _unit.SetAbilityTap(false);
+            _pressed = false;
+        }
     }
 
     public override void _Process(double delta)
@@ -61,6 +77,10 @@ public partial class AimThrowDragHandler : BaseDragHandler
         {
             Vector3 loc = Vector3.Zero;
             _setVisual(ref loc);
+        }
+        if (_unit.m_isAbilityTapped)
+        {
+            radiusObject.Hide();
         }
     }
 
@@ -85,7 +105,7 @@ public partial class AimThrowDragHandler : BaseDragHandler
 
     private void _setVisual(ref Vector3 loc)
     {
-        path.Show();
+        pathHolder.Show();
         loc = _dragObject.GlobalPosition;
         float dist = path.GlobalPosition.DistanceTo(loc);
         path.Curve.SetPointPosition(1, new Vector3(dist, 0, 0));
@@ -93,5 +113,9 @@ public partial class AimThrowDragHandler : BaseDragHandler
         path.Curve.SetPointIn(1, new Vector3(0, dist, 0));
         pathHolder.LookAt(loc);
         pathHolder.Rotate(Vector3.Up, Mathf.Pi/2f);
+    }
+    private void _resetVisual()
+    {
+        pathHolder.Hide();
     }
 }

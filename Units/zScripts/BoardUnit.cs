@@ -11,20 +11,23 @@ public partial class BoardUnit : Node3D
     private float m_moveForce = 0f;
     private Vector3 m_moveDirection = Vector3.Zero;
     private Vector3? m_abilityTargetLocation = null;
-    private bool m_isAbilityTapped = false;
+    [Export] Node3D tapIndicator;
+    public bool m_isAbilityTapped = false;
 
     public void SetMovement(float forceProportion, Vector3 direction)
     {
         m_moveForce = baseStats.MaxForce * forceProportion;
         m_moveDirection = direction;
     }
-    public void SetAbilityTargetLocation(Vector3 targetLocation)
+    public void SetAbilityTargetLocation(Vector3? targetLocation)
     {
         m_abilityTargetLocation = targetLocation;
+        SetAbilityTap(false);
     }
     public void SetAbilityTap(bool val)
     {
         m_isAbilityTapped = val;
+        tapIndicator.Visible = val;
         if (m_isAbilityTapped)
         {
             m_abilityTargetLocation = null;
@@ -32,11 +35,7 @@ public partial class BoardUnit : Node3D
     }
     public void FlipAbilityTap()
     {
-        m_isAbilityTapped = !m_isAbilityTapped;
-        if (m_isAbilityTapped)
-        {
-            m_abilityTargetLocation = null;
-        }
+        SetAbilityTap(!m_isAbilityTapped);
     }
     public BoardUnit UpgradeUnit(Upgrade upgrade)
     {
