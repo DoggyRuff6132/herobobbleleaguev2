@@ -72,4 +72,12 @@ public partial class MoveDragHandler : BaseDragHandler
         dir = arrow.GlobalPosition.DirectionTo(_dragObject.GlobalPosition);
         arrow.Scale = new Vector3(fp, fp, fp);
     }
+
+    protected override void _cancel()
+    {
+        base._cancel();
+        arrow.Hide();
+        _unit.SetMovement(0, Vector3.Zero);
+    }
+
 }

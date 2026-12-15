@@ -35,7 +35,7 @@ public abstract partial class BaseDragHandler : Node
         
         if (@event.IsActionPressed("cancel"))
         {
-            _clearDragVars();
+            _cancel();
         }        
 
         if (@event is InputEventMouseButton mb_event) //Handle all mouse inputs
@@ -121,7 +121,12 @@ public abstract partial class BaseDragHandler : Node
 
     protected abstract void _completeDrag();
 
-    protected void _clearDragVars()
+    protected virtual void _cancel()
+    {
+        _clearDragVars();
+    }
+
+    private void _clearDragVars()
     {
         if (!active) return;
         if (_drag != null)

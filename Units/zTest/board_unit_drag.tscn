@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://tpyf57xyxij2" path="res://Drag/empty_draggable.tscn" id="5_q8yxp"]
 [ext_resource type="Texture2D" uid="uid://brb04u83yrtyq" path="res://Drag/Arrow.png" id="6_0bp06"]
 [ext_resource type="Script" uid="uid://pxpn7vlbmlxl" path="res://Drag/DragHandlers/AimDragHandler.cs" id="7_o1mye"]
+[ext_resource type="Texture2D" uid="uid://cfjj3tu6i4d21" path="res://Drag/circle.png" id="8_dq5a8"]
 
 [sub_resource type="Resource" id="Resource_mmig4"]
 script = ExtResource("2_0bp06")
@@ -24,9 +25,10 @@ albedo_texture = ExtResource("3_0bp06")
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_qubps"]
 
-[node name="BoardUnit" type="Node3D" unique_id=1677091978]
+[node name="BoardUnit" type="Node3D" unique_id=1677091978 node_paths=PackedStringArray("tapIndicator")]
 script = ExtResource("1_0bp06")
 baseStats = SubResource("Resource_mmig4")
+tapIndicator = NodePath("TapIndicator")
 
 [node name="PlacementBlocker" type="Area3D" parent="." unique_id=2009592852]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
@@ -58,8 +60,8 @@ texture = ExtResource("6_0bp06")
 [node name="AimDragHandler" type="Node3D" parent="." unique_id=973178451 node_paths=PackedStringArray("arrow", "dragBox")]
 script = ExtResource("7_o1mye")
 arrow = NodePath("AimArrow")
-dragBox = NodePath("../PlacementBlocker")
 radius = 1.0
+dragBox = NodePath("../PlacementBlocker")
 dragMouseButton = 2
 dragPrefab = ExtResource("5_q8yxp")
 
@@ -71,3 +73,9 @@ visible = false
 transform = Transform3D(-4.3711385e-08, 0.99999994, -4.371139e-08, 0, -4.3711385e-08, -1, -0.99999994, -4.3711385e-08, 1.9106855e-15, 0, 0.15, -1.5)
 modulate = Color(1, 0.41960785, 0, 1)
 texture = ExtResource("6_0bp06")
+
+[node name="TapIndicator" type="Sprite3D" parent="." unique_id=648304039]
+transform = Transform3D(1.7, 0, 0, 0, -7.430936e-08, -1.7, 0, 1.7, -7.430936e-08, 0, 0.15, 0)
+visible = false
+modulate = Color(1, 0.54509807, 0, 1)
+texture = ExtResource("8_dq5a8")

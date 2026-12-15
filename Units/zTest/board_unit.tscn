@@ -97,7 +97,7 @@ visible = false
 visible = false
 
 [node name="TapIndicator" type="Sprite3D" parent="." unique_id=735255089]
-transform = Transform3D(1.7, 0, 0, 0, -7.430936e-08, -1.7, 0, 1.7, -7.430936e-08, 0, 0, 0)
+transform = Transform3D(1.7, 0, 0, 0, -7.430936e-08, -1.7, 0, 1.7, -7.430936e-08, 0, 0.15, 0)
 visible = false
 modulate = Color(1, 0.54509807, 0, 1)
 texture = ExtResource("9_5w8uk")

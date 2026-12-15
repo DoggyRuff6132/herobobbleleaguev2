@@ -3,72 +3,30 @@ using System;
 
 namespace HeroBobbleLeague.Drag;
 
-public partial class AimThrowDragHandler : BaseDragHandler
+public partial class AimThrowDragHandler : AreaDragHandler
 {
-    private BoardUnit _unit => GetParent() as BoardUnit;
     [Export] Path3D path;
     [Export] Node3D pathHolder;
-    [Export] CollisionObject3D dragBox;
-    bool _mouse_entered = false;
-    bool _pressed = false;
     [Export] private float radius = 1;
     [Export] public DragRadius radiusObject;
 
     public override void _Ready()
     {
-        dragBox.Connect("mouse_entered", new Callable(this, nameof(_onMouseEntered)));
-        dragBox.Connect("mouse_exited", new Callable(this, nameof(_onMouseExited)));
+        base._Ready();
         
         Curve3D curve = new Curve3D();
         curve.AddPoint(Vector3.Zero);
         curve.AddPoint(Vector3.Up);
         path.Curve = curve;
     }
-
-    public override void _UnhandledInput(InputEvent @event)
-    {
-        base._UnhandledInput(@event);
-        if (!active) return;
-        if (_activeDragHandler != null) return;
-        if (@event.IsActionPressed("cancel"))
-        {
-            _resetVisual();
-        }  
-        if (!_mouse_entered) return;
-        if (@event is InputEventMouseButton mb_event) //Handle all mouse inputs
-        {
-            if (mb_event.ButtonIndex == dragMouseButton) // Left click
-            {
-                if (mb_event.Pressed) //just pressed
-                {
-                    _pressed = true;
-                } else if (!mb_event.Pressed) //just released
-                {
-                    if (_mouse_entered && _pressed)
-                    {
-                        _unit.FlipAbilityTap();
-                        _resetVisual();
-                    }
-                    _pressed = false;
-                }
-            }
-        }
-    }
-
-    private void _onMouseEntered()
-    {
-        _mouse_entered = true;
-        _pressed = false;
-    }
     
-    private void _onMouseExited()
+    protected override void _onMouseExited()
     {
-        _mouse_entered = false;
+        base._onMouseExited();
+
         if (_pressed)
         {
-            _beginDragging();
             _unit.SetAbilityTap(false);
-            _pressed = false;
         }
     }
 
@@ -116,8 +74,9 @@ public partial class AimThrowDragHandler : BaseDragHandler
         pathHolder.LookAt(loc);
         pathHolder.Rotate(Vector3.Up, Mathf.Pi/2f);
     }
-    private void _resetVisual()
+    protected override void _cancel()
     {
+        base._cancel();
         pathHolder.Hide();
     }
 }
