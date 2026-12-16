@@ -14,15 +14,20 @@ public partial class BoardUnit : Node3D
     [Export] Node3D tapIndicator;
     public bool m_isAbilityTapped = false;
 
+    public Action<float, Vector3> MovementSet;
+    public Action<Vector3?> AbilityTargetLocationSet;
+
     public void SetMovement(float forceProportion, Vector3 direction)
     {
         m_moveForce = baseStats.MaxForce * forceProportion;
         m_moveDirection = direction;
+        MovementSet(forceProportion, direction);
     }
     public void SetAbilityTargetLocation(Vector3? targetLocation)
     {
         m_abilityTargetLocation = targetLocation;
         SetAbilityTap(false);
+        AbilityTargetLocationSet(targetLocation);
     }
     public void SetAbilityTap(bool val)
     {

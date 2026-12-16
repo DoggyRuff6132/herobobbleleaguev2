@@ -15,6 +15,7 @@ public abstract partial class AreaDragHandler : BaseDragHandler
         base._Ready();
         dragBox.Connect("mouse_entered", new Callable(this, nameof(_onMouseEntered)));
         dragBox.Connect("mouse_exited", new Callable(this, nameof(_onMouseExited)));
+        _unit.AbilityTargetLocationSet += _setVisual;
     }
 
     public override void _UnhandledInput(InputEvent @event)
@@ -64,4 +65,6 @@ public abstract partial class AreaDragHandler : BaseDragHandler
         base._beginDragging();
         _unit.SetAbilityTap(false);
     }
+
+    protected abstract void _setVisual(Vector3? loc);
 }

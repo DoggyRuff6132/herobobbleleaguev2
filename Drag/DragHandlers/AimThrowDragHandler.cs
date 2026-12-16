@@ -79,4 +79,22 @@ public partial class AimThrowDragHandler : AreaDragHandler
         base._cancel();
         pathHolder.Hide();
     }
+
+    protected override void _setVisual(Vector3? loc)
+    {
+        if (loc is Vector3 l)
+        {
+            pathHolder.Show();
+            float dist = path.GlobalPosition.DistanceTo(l);
+            path.Curve.SetPointPosition(1, new Vector3(dist, 0, 0));
+            path.Curve.SetPointOut(0, new Vector3(0, dist, 0));
+            path.Curve.SetPointIn(1, new Vector3(0, dist, 0));
+            pathHolder.LookAt(l);
+            pathHolder.Rotate(Vector3.Up, Mathf.Pi/2f);
+        } else
+        {
+            pathHolder.Hide();
+        }
+    }
+
 }

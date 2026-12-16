@@ -40,4 +40,15 @@ public partial class AimDragHandler : AreaDragHandler
         _unit.SetAbilityTargetLocation(null);
     }
 
+    protected override void _setVisual(Vector3? loc)
+    {
+        if (loc is Vector3 l)
+        {
+            arrow.Show();
+            arrow.LookAt(l);
+        } else
+        {
+            arrow.Hide();
+        }
+    }
 }

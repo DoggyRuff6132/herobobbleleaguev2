@@ -15,6 +15,7 @@ public partial class MoveDragHandler : BaseDragHandler
     {
         dragBox.Connect("mouse_entered", new Callable(this, nameof(_onMouseEntered)));
         dragBox.Connect("mouse_exited", new Callable(this, nameof(_onMouseExited)));
+        _unit.MovementSet += _setVisual;
     }
 
     public override void _UnhandledInput(InputEvent @event)
@@ -52,7 +53,7 @@ public partial class MoveDragHandler : BaseDragHandler
         if (_activeDragHandler == this)
         {
             float fp = 0; Vector3 dir = Vector3.Zero;
-            _setArrowVisual(ref fp, ref dir);
+            _setDragVisual(ref fp, ref dir);
         }
     }
 
@@ -60,16 +61,23 @@ public partial class MoveDragHandler : BaseDragHandler
     protected override void _completeDrag()
     {
         float forceProportion = 0; Vector3 dir = Vector3.Zero;
-        _setArrowVisual(ref forceProportion, ref dir);
+        _setDragVisual(ref forceProportion, ref dir);
         _unit.SetMovement(forceProportion, dir);
     }
 
-    private void _setArrowVisual(ref float fp, ref Vector3 dir)
+    private void _setDragVisual(ref float fp, ref Vector3 dir)
     {
         arrow.Show();
         arrow.LookAt(_dragObject.GlobalPosition);
         fp = Math.Min(arrow.GlobalPosition.DistanceTo(_dragObject.GlobalPosition), radius) / radius;
         dir = arrow.GlobalPosition.DirectionTo(_dragObject.GlobalPosition);
+        arrow.Scale = new Vector3(fp, fp, fp);
+    }
+
+    private void _setVisual(float fp, Vector3 dir)
+    {
+        arrow.Show();
+        arrow.LookAt(_unit.GlobalPosition+dir);
         arrow.Scale = new Vector3(fp, fp, fp);
     }
 
